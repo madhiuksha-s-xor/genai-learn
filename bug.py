@@ -4,11 +4,38 @@ employees = [
 ]
  
  
+def _read_positive_integer(prompt):
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print("Please enter a valid positive integer.")
+            continue
+
+        if value > 0:
+            return value
+
+        print("Please enter a valid positive integer.")
+
+
+def _read_required_text(prompt):
+    while True:
+        value = input(prompt).strip()
+        if value:
+            return value
+
+        print("This field is required.")
+
+
 def add_employee():
-    emp_id = int(input("Enter employee ID: "))
-    name = input("Enter employee name: ")
-    age = int(input("Enter employee age: "))
-    role = input("Enter employee role: ")
+    emp_id = _read_positive_integer("Enter employee ID: ")
+    if any(emp["id"] == emp_id for emp in employees):
+        print("Employee ID already exists!")
+        return
+
+    name = _read_required_text("Enter employee name: ")
+    age = _read_positive_integer("Enter employee age: ")
+    role = _read_required_text("Enter employee role: ")
  
     employee = {
         "id": emp_id,
@@ -31,7 +58,7 @@ def display_employees():
  
  
 def search_employee():
-    emp_id = int(input("Enter employee ID to search: "))
+    emp_id = _read_positive_integer("Enter employee ID to search: ")
  
     for emp in employees:
         if emp["id"] == emp_id:
@@ -42,7 +69,7 @@ def search_employee():
  
  
 def delete_employee():
-    emp_id = int(input("Enter employee ID to delete: "))
+    emp_id = _read_positive_integer("Enter employee ID to delete: ")
  
     for emp in employees:
         if emp["id"] == emp_id:
